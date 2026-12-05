@@ -50,19 +50,16 @@ defmodule AdventOfCode2026.Day03 do
     data
     |> Enum.map(fn {row, col} ->
       data
-      |> Enum.filter(fn {top_right_row, top_right_col} ->
-        top_right_row >= row and top_right_col > col
-      end)
-      |> Enum.filter(fn
+      |> Enum.count(fn
         {top_right_row, top_right_col} ->
           # MAAAAAAATH
           dx = top_right_col - col
           dy = top_right_row - row
 
-          {row - dx, col + dy} in points and
+          top_right_row >= row and top_right_col > col and
+            {row - dx, col + dy} in points and
             {top_right_row - dx, top_right_col + dy} in points
       end)
-      |> Enum.count()
     end)
     |> Enum.sum()
   end
